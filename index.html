@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grand Soveregin | Professional Booking Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .modal-active { display: flex !important; }
+        .transition-all { transition: all 0.3s ease; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-6">
+
+    <div class="bg-white shadow-2xl rounded-3xl overflow-hidden max-w-5xl w-full flex flex-col md:flex-row">
+        
+        <div class="md:w-2/5 bg-indigo-900 p-10 text-white flex flex-col justify-between">
+            <div>
+                <h2 class="text-3xl font-bold mb-4">The Grand Soveregin</h2>
+                <p class="text-indigo-200 text-sm">"A legacy of elegance and unparalleled service. Please provide your reservation details to explore availability within our historic estate."</p>
+            </div>
+
+            <div id="priceSummary" class="hidden opacity-0 transition-all transform translate-y-4">
+                <hr class="border-indigo-700 mb-6">
+                <p class="text-indigo-300 text-xs uppercase tracking-widest mb-1">Estimated Stay Total</p>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-5xl font-extrabold">₹<span id="totalAmount">0</span></span>
+                    <span class="text-indigo-300 text-sm">INR</span>
+                </div>
+                <p id="nightCount" class="text-indigo-400 text-xs mt-2 italic"></p>
+            </div>
+        </div>
+
+        <form id="bookingForm" class="md:w-3/5 p-10 md:p-14 space-y-6">
+            <h3 class="text-2xl font-semibold text-gray-800 mb-6">Reservation Form</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Check-in Date *</label>
+                    <input type="date" id="checkIn" required class="w-full border-b-2 border-gray-200 py-2 focus:border-indigo-600 outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Check-out Date *</label>
+                    <input type="date" id="checkOut" required class="w-full border-b-2 border-gray-200 py-2 focus:border-indigo-600 outline-none transition-all">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Room Category *</label>
+                    <select id="roomType" required class="w-full border-b-2 border-gray-200 py-2 focus:border-indigo-600 outline-none bg-transparent">
+                        <option value="" disabled selected>Select Room</option>
+                        <option value="2500">Standard Delight (₹2,500/night)</option>
+                        <option value="5500">Executive Suite (₹5,500/night)</option>
+                        <option value="12000">Royal Penthouse (₹12,000/night)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Guests *</label>
+                    <input type="number" id="guestCount" min="1" max="10" placeholder="Number of guests" required class="w-full border-b-2 border-gray-200 py-2 focus:border-indigo-600 outline-none">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Special Requests</label>
+                <textarea id="specialRequests" rows="2" placeholder="Tell us how to make your stay special..." class="w-full border-b-2 border-gray-200 py-2 focus:border-indigo-600 outline-none resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl shadow-lg transition-all active:scale-95">
+                Reserve Now
+            </button>
+        </form>
+    </div>
+
+    <div id="customModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-10 max-w-sm w-full text-center shadow-2xl transform transition-all scale-100">
+            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <h4 class="text-2xl font-bold text-gray-900 mb-2">Room Confirmed!</h4>
+            <p id="modalMsg" class="text-gray-500 mb-8 text-sm leading-relaxed"></p>
+            <button onclick="closeModal()" class="w-full bg-gray-900 text-white py-4 rounded-xl font-bold hover:bg-black transition-all">Great, Thank You</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
